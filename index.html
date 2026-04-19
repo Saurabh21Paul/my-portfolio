@@ -1,0 +1,1069 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Saurabh — Backend Developer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600;700&family=Kalam:wght@300;400;700&family=Patrick+Hand&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Doodle Background Canvas -->
+  <canvas id="doodle-bg" aria-hidden="true"></canvas>
+
+  <!-- ===== NAVBAR ===== -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-logo">
+      <svg class="logo-doodle" viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M10 30 Q15 10 30 12 Q45 14 48 30 Q51 46 30 50 Q9 54 10 30Z" stroke="#2C2C2C" stroke-width="2.5" fill="#FFE66D" stroke-linecap="round"/>
+        <text x="50%" y="55%" dominant-baseline="middle" text-anchor="middle" font-family="Caveat" font-size="20" font-weight="700" fill="#2C2C2C">S</text>
+      </svg>
+      <span class="logo-text">Saurabh</span>
+    </div>
+    <button class="hamburger" id="hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="#about" class="nav-link">About</a></li>
+      <li><a href="#skills" class="nav-link">Skills</a></li>
+      <li><a href="#projects" class="nav-link">Projects</a></li>
+      <li><a href="#experience" class="nav-link">Journey</a></li>
+      <li><a href="#hobbies" class="nav-link">Hobbies</a></li>
+      <li><a href="#contact" class="nav-link">Contact</a></li>
+    </ul>
+    <button class="theme-toggle" id="theme-toggle" aria-label="Toggle night mode" title="Toggle night mode">
+      <svg class="icon-sun" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="20" cy="20" r="8" stroke="currentColor" stroke-width="2.5" fill="none"/>
+        <path d="M20 4 L20 8 M20 32 L20 36 M4 20 L8 20 M32 20 L36 20 M7.5 7.5 L10.5 10.5 M29.5 29.5 L32.5 32.5 M32.5 7.5 L29.5 10.5 M10.5 29.5 L7.5 32.5" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+      </svg>
+      <svg class="icon-moon" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M30 22 Q26 32 16 32 Q6 32 6 20 Q6 10 14 7 Q10 13 12 20 Q14 27 22 28 Q28 29 30 22Z" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M28 10 L30 8 M30 8 L32 10 M30 8 L30 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+    </button>
+  </nav>
+
+  <!-- ===== HERO ===== -->
+  <section class="hero" id="home">
+    <div class="hero-doodles" aria-hidden="true">
+      <!-- Floating doodle elements -->
+      <svg class="doodle-float d1" viewBox="0 0 80 80"><path d="M40 5 L45 30 L70 35 L45 40 L40 65 L35 40 L10 35 L35 30 Z" stroke="#FF6B6B" stroke-width="2" fill="#FF6B6B22" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <svg class="doodle-float d2" viewBox="0 0 60 60"><circle cx="30" cy="30" r="25" stroke="#4ECDC4" stroke-width="2.5" fill="none" stroke-dasharray="4 3"/></svg>
+      <svg class="doodle-float d3" viewBox="0 0 70 70"><path d="M10 35 Q25 10 35 35 Q45 60 60 35" stroke="#FFE66D" stroke-width="3" fill="none" stroke-linecap="round"/></svg>
+      <svg class="doodle-float d4" viewBox="0 0 50 50"><path d="M25 5 C5 5 5 45 25 45 C45 45 45 5 25 5" stroke="#A8E6CF" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg>
+      <svg class="doodle-float d5" viewBox="0 0 80 80"><path d="M15 15 L65 15 L65 65 L15 65 Z" stroke="#FF8B94" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 3"/></svg>
+      <svg class="doodle-float d6" viewBox="0 0 60 60"><path d="M30 10 Q45 25 30 40 Q15 55 30 50 Q45 45 30 30 Q15 15 30 10Z" stroke="#6C63FF" stroke-width="2" fill="none" stroke-linecap="round"/></svg>
+      <!-- Arrow doodle -->
+      <svg class="doodle-float d7" viewBox="0 0 100 50"><path d="M5 25 Q50 5 85 25 M75 15 L85 25 L75 35" stroke="#2C2C2C" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <!-- Coffee cup doodle -->
+      <svg class="doodle-float d8" viewBox="0 0 60 70"><rect x="10" y="25" width="35" height="30" rx="3" stroke="#2C2C2C" stroke-width="2" fill="#FFE66D33"/><path d="M45 30 Q60 30 60 40 Q60 50 45 50" stroke="#2C2C2C" stroke-width="2" fill="none"/><path d="M10 55 L45 55" stroke="#2C2C2C" stroke-width="2" stroke-linecap="round"/><path d="M20 20 Q18 12 22 8" stroke="#2C2C2C" stroke-width="1.5" fill="none" stroke-linecap="round"/><path d="M30 20 Q28 10 32 5" stroke="#2C2C2C" stroke-width="1.5" fill="none" stroke-linecap="round"/></svg>
+      <!-- Lightbulb -->
+      <svg class="doodle-float d9" viewBox="0 0 60 80"><path d="M30 10 Q50 10 50 30 Q50 45 38 50 L38 60 L22 60 L22 50 Q10 45 10 30 Q10 10 30 10Z" stroke="#2C2C2C" stroke-width="2" fill="#FFE66D44" stroke-linecap="round"/><path d="M22 60 L38 60 M24 65 L36 65" stroke="#2C2C2C" stroke-width="2" stroke-linecap="round"/></svg>
+    </div>
+
+    <div class="hero-content">
+      <div class="hero-tag">
+        <svg viewBox="0 0 120 30" class="tag-bg"><path d="M5 15 Q5 5 15 5 L105 5 Q115 5 115 15 Q115 25 105 25 L15 25 Q5 25 5 15Z" stroke="#2C2C2C" stroke-width="1.5" fill="#4ECDC4" stroke-linecap="round"/></svg>
+        <span>Backend Developer</span>
+      </div>
+      <h1 class="hero-title">
+        Hi, I'm <span class="highlight-squiggle">Saurabh</span>
+        <svg class="title-doodle" viewBox="0 0 50 50"><path d="M10 40 Q20 10 40 20 Q50 25 45 35" stroke="#FF6B6B" stroke-width="2.5" fill="none" stroke-linecap="round"/><circle cx="45" cy="35" r="3" fill="#FF6B6B"/></svg>
+      </h1>
+      <p class="hero-sub">I build <span class="sketch-underline">scalable</span>, <span class="sketch-underline">robust</span> &amp; <span class="sketch-underline">efficient</span> backends<br/>that power amazing products.</p>
+      <div class="hero-cta">
+        <a href="#projects" class="btn-primary">
+          <svg viewBox="0 0 140 44" class="btn-bg"><path d="M8 22 Q8 6 22 6 L118 6 Q132 6 132 22 Q132 38 118 38 L22 38 Q8 38 8 22Z" stroke="#2C2C2C" stroke-width="2" fill="#FFE66D" stroke-linecap="round"/></svg>
+          <span>View Projects</span>
+        </a>
+        <a href="#contact" class="btn-secondary">Let's Talk!</a>
+      </div>
+    </div>
+
+    <div class="hero-illustration">
+      <svg viewBox="0 0 380 380" xmlns="http://www.w3.org/2000/svg" class="dev-illustration">
+        <!-- Monitor -->
+        <rect x="60" y="80" width="260" height="180" rx="12" stroke="#2C2C2C" stroke-width="3" fill="#FEFAF0"/>
+        <rect x="72" y="92" width="236" height="156" rx="6" stroke="#2C2C2C" stroke-width="2" fill="#1a1a2e"/>
+        <!-- Code lines on screen -->
+        <line x1="88" y1="112" x2="160" y2="112" stroke="#4ECDC4" stroke-width="3" stroke-linecap="round"/>
+        <line x1="88" y1="125" x2="200" y2="125" stroke="#FF6B6B" stroke-width="3" stroke-linecap="round"/>
+        <line x1="100" y1="138" x2="180" y2="138" stroke="#FFE66D" stroke-width="3" stroke-linecap="round"/>
+        <line x1="100" y1="151" x2="220" y2="151" stroke="#A8E6CF" stroke-width="3" stroke-linecap="round"/>
+        <line x1="88" y1="164" x2="165" y2="164" stroke="#4ECDC4" stroke-width="3" stroke-linecap="round"/>
+        <line x1="100" y1="177" x2="195" y2="177" stroke="#FF8B94" stroke-width="3" stroke-linecap="round"/>
+        <line x1="88" y1="190" x2="170" y2="190" stroke="#FFE66D" stroke-width="3" stroke-linecap="round"/>
+        <line x1="100" y1="203" x2="230" y2="203" stroke="#4ECDC4" stroke-width="3" stroke-linecap="round"/>
+        <line x1="88" y1="216" x2="155" y2="216" stroke="#FF6B6B" stroke-width="3" stroke-linecap="round"/>
+        <!-- Cursor blink -->
+        <rect x="160" y="216" width="2" height="14" fill="#FEFAF0" class="cursor-blink"/>
+        <!-- Monitor stand -->
+        <rect x="170" y="260" width="40" height="25" rx="2" stroke="#2C2C2C" stroke-width="2" fill="#e8e0d0"/>
+        <rect x="140" y="282" width="100" height="8" rx="4" stroke="#2C2C2C" stroke-width="2" fill="#e8e0d0"/>
+        <!-- Keyboard -->
+        <rect x="90" y="310" width="200" height="45" rx="8" stroke="#2C2C2C" stroke-width="2.5" fill="#F5EFE0"/>
+        <rect x="100" y="318" width="20" height="10" rx="2" stroke="#2C2C2C" stroke-width="1.5" fill="#FEFAF0"/>
+        <rect x="126" y="318" width="20" height="10" rx="2" stroke="#2C2C2C" stroke-width="1.5" fill="#FEFAF0"/>
+        <rect x="152" y="318" width="20" height="10" rx="2" stroke="#2C2C2C" stroke-width="1.5" fill="#FEFAF0"/>
+        <rect x="178" y="318" width="20" height="10" rx="2" stroke="#2C2C2C" stroke-width="1.5" fill="#FEFAF0"/>
+        <rect x="204" y="318" width="20" height="10" rx="2" stroke="#2C2C2C" stroke-width="1.5" fill="#FEFAF0"/>
+        <rect x="230" y="318" width="20" height="10" rx="2" stroke="#2C2C2C" stroke-width="1.5" fill="#FEFAF0"/>
+        <rect x="115" y="334" width="150" height="12" rx="3" stroke="#2C2C2C" stroke-width="1.5" fill="#FEFAF0"/>
+        <!-- Decorative doodles around monitor -->
+        <path d="M30 120 Q20 100 40 90 Q55 80 50 100" stroke="#FF6B6B" stroke-width="2" fill="none" stroke-linecap="round"/>
+        <circle cx="28" cy="122" r="4" fill="#FF6B6B"/>
+        <path d="M340 150 L360 140 L355 165 Z" stroke="#4ECDC4" stroke-width="2" fill="#4ECDC444" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M325 220 Q340 200 355 220 Q340 240 325 220Z" stroke="#FFE66D" stroke-width="2" fill="#FFE66D33"/>
+        <path d="M35 200 Q25 210 30 225 Q35 240 50 235" stroke="#6C63FF" stroke-width="2" fill="none" stroke-linecap="round"/>
+        <!-- Stars -->
+        <path d="M350 80 L353 90 L363 90 L355 96 L358 106 L350 100 L342 106 L345 96 L337 90 L347 90 Z" stroke="#FFE66D" stroke-width="1.5" fill="#FFE66D55"/>
+        <path d="M40 290 L42 297 L49 297 L43 301 L45 308 L40 304 L35 308 L37 301 L31 297 L38 297 Z" stroke="#FF8B94" stroke-width="1.5" fill="#FF8B9455"/>
+      </svg>
+    </div>
+
+    <div class="scroll-hint">
+      <svg viewBox="0 0 30 50" class="scroll-arrow"><path d="M15 5 L15 38 M5 28 L15 40 L25 28" stroke="#2C2C2C" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span>scroll down</span>
+    </div>
+  </section>
+
+  <!-- ===== ABOUT ===== -->
+  <section class="section about" id="about">
+    <div class="section-header">
+      <svg class="section-doodle-left" viewBox="0 0 80 30"><path d="M5 15 Q20 5 40 15 Q60 25 75 15" stroke="#FF6B6B" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg>
+      <h2 class="section-title">About <span class="title-accent">Me</span></h2>
+      <svg class="section-doodle-right" viewBox="0 0 80 30"><path d="M5 15 Q20 25 40 15 Q60 5 75 15" stroke="#FF6B6B" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg>
+    </div>
+
+    <div class="about-grid">
+      <div class="about-card doodle-card">
+        <div class="about-avatar">
+          <div class="avatar-photo-wrap">
+            <!-- Doodle decorations around photo -->
+            <svg class="avatar-deco" viewBox="0 0 220 220" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <!-- Wobbly border ring -->
+              <path d="M110 8 Q160 5 185 40 Q215 75 210 115 Q205 160 170 182 Q130 208 85 200 Q40 192 18 155 Q-5 115 10 72 Q25 28 70 10 Q88 4 110 8Z" stroke="#FFE66D" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+              <!-- Outer sketchy ring -->
+              <path d="M110 2 Q165 0 192 38 Q222 78 216 120 Q210 167 172 190 Q128 216 80 207 Q32 198 10 158 Q-12 115 5 67 Q22 18 70 4 Q88 -1 110 2Z" stroke="#2C2C2C" stroke-width="1.5" fill="none" stroke-dasharray="6 4" opacity="0.3"/>
+              <!-- Star top-right -->
+              <path d="M185 28 L188 38 L198 38 L190 44 L193 54 L185 48 L177 54 L180 44 L172 38 L182 38 Z" stroke="#FF6B6B" stroke-width="1.5" fill="#FF6B6B44"/>
+              <!-- Circle bottom-left -->
+              <circle cx="35" cy="172" r="10" stroke="#4ECDC4" stroke-width="2" fill="none" stroke-dasharray="3 2"/>
+              <!-- Squiggle top-left -->
+              <path d="M20 55 Q30 45 40 55 Q50 65 60 55" stroke="#A8E6CF" stroke-width="2" fill="none" stroke-linecap="round"/>
+              <!-- Arrow bottom-right -->
+              <path d="M162 185 Q175 192 182 183" stroke="#6C63FF" stroke-width="2" fill="none" stroke-linecap="round"/>
+              <path d="M178 179 L182 183 L178 187" stroke="#6C63FF" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+              <!-- Dot sprinkles -->
+              <circle cx="70" cy="12" r="3" fill="#FF8B94"/>
+              <circle cx="155" cy="200" r="3" fill="#FFE66D"/>
+              <circle cx="200" cy="90" r="2.5" fill="#4ECDC4"/>
+              <circle cx="14" cy="110" r="2.5" fill="#FF6B6B"/>
+            </svg>
+            <!-- Actual photo clipped into a blob shape -->
+            <div class="avatar-photo-clip">
+              <img src="saurabh.jpeg" alt="Saurabh — Backend Developer" />
+            </div>
+          </div>
+        </div>
+        <div class="about-text">
+          <p class="about-para">Hey there! I'm <strong>Saurabh</strong>, a passionate Backend Developer who loves turning complex problems into elegant, scalable solutions.</p>
+          <p class="about-para">I specialize in building the invisible magic that makes apps run fast, handle millions of users, and stay secure. When I'm not coding, you'll find me doodling ideas on paper!</p>
+          <div class="about-facts">
+            <div class="fact-item">
+              <svg viewBox="0 0 30 30" class="fact-icon"><path d="M5 25 Q5 5 15 5 Q25 5 25 15 Q25 25 5 25Z" stroke="#4ECDC4" stroke-width="2" fill="#4ECDC422"/><text x="50%" y="60%" dominant-baseline="middle" text-anchor="middle" font-size="12" fill="#2C2C2C">📍</text></svg>
+              <span>India</span>
+            </div>
+            <div class="fact-item">
+              <svg viewBox="0 0 30 30" class="fact-icon"><path d="M5 25 Q5 5 15 5 Q25 5 25 15 Q25 25 5 25Z" stroke="#FF6B6B" stroke-width="2" fill="#FF6B6B22"/><text x="50%" y="60%" dominant-baseline="middle" text-anchor="middle" font-size="12" fill="#2C2C2C">💼</text></svg>
+              <span>Open to work</span>
+            </div>
+            <div class="fact-item">
+              <svg viewBox="0 0 30 30" class="fact-icon"><path d="M5 25 Q5 5 15 5 Q25 5 25 15 Q25 25 5 25Z" stroke="#FFE66D" stroke-width="2" fill="#FFE66D22"/><text x="50%" y="60%" dominant-baseline="middle" text-anchor="middle" font-size="12" fill="#2C2C2C">☕</text></svg>
+              <span>Coffee addict</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SKILLS ===== -->
+  <section class="section skills" id="skills">
+    <div class="section-header">
+      <svg class="section-doodle-left" viewBox="0 0 80 30"><path d="M5 15 Q20 5 40 15 Q60 25 75 15" stroke="#4ECDC4" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg>
+      <h2 class="section-title">My <span class="title-accent">Skills</span></h2>
+      <svg class="section-doodle-right" viewBox="0 0 80 30"><path d="M5 15 Q20 25 40 15 Q60 5 75 15" stroke="#4ECDC4" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg>
+    </div>
+
+    <div class="skills-grid">
+
+      <!-- ── Backend ── -->
+      <div class="skill-category doodle-card">
+        <div class="category-header">
+          <svg viewBox="0 0 40 40" class="cat-icon"><circle cx="20" cy="20" r="18" stroke="#FF6B6B" stroke-width="2" fill="#FF6B6B22" stroke-dasharray="5 2"/><text x="50%" y="55%" dominant-baseline="middle" text-anchor="middle" font-size="18">⚙️</text></svg>
+          <h3>Backend</h3>
+        </div>
+        <div class="skill-tags">
+
+          <!-- Python -->
+          <span class="skill-tag" style="--clr:#3776AB">
+            <svg class="skill-logo" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+              <path d="M10 1.5C7.2 1.5 5.5 2.7 5.5 4.5L5.5 6.5L10 6.5L10 7.5L3.8 7.5C2.2 7.5 1 9 1 10.5C1 12 2.2 13.5 3.8 13.5L5.5 13.5L5.5 11.5C5.5 9.8 7 8.8 10 8.8C13 8.8 14.5 9.8 14.5 11.5L14.5 13.5L16.2 13.5C17.8 13.5 19 12 19 10.5C19 9 17.8 7.5 16.2 7.5L14.5 7.5L14.5 6.5L10 6.5L10 5.5L14.5 5.5L14.5 4.5C14.5 2.7 12.8 1.5 10 1.5Z" fill="#3776AB"/>
+              <path d="M10 18.5C12.8 18.5 14.5 17.3 14.5 15.5L14.5 13.5L10 13.5L10 12.5L16.2 12.5C17.8 12.5 19 11 19 9.5C19 8 17.8 6.5 16.2 6.5L14.5 6.5L14.5 8.5C14.5 10.2 13 11.2 10 11.2C7 11.2 5.5 10.2 5.5 8.5L5.5 6.5L3.8 6.5C2.2 6.5 1 8 1 9.5C1 11 2.2 12.5 3.8 12.5L5.5 12.5L5.5 13.5L10 13.5L10 14.5L5.5 14.5L5.5 15.5C5.5 17.3 7.2 18.5 10 18.5Z" fill="#FFD43B"/>
+              <circle cx="8" cy="4.8" r="1.1" fill="white"/>
+              <circle cx="12" cy="15.2" r="1.1" fill="white"/>
+            </svg>
+            Python
+          </span>
+
+          <!-- PHP -->
+          <span class="skill-tag" style="--clr:#8892BE">
+            <svg class="skill-logo" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+              <ellipse cx="10" cy="10" rx="9" ry="5.8" fill="#8892BE"/>
+              <path d="M4.5 8L4.5 12M4.5 8L6.5 8Q7.8 8 7.8 9Q7.8 10 6.5 10L4.5 10" stroke="white" stroke-width="1.3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M9 8L9 12M9 8L11 8Q12.3 8 12.3 9Q12.3 10 11 10L9 10" stroke="white" stroke-width="1.3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M13.5 8L15.5 8L14.5 10L15.5 12" stroke="white" stroke-width="1.3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            PHP
+          </span>
+
+          <!-- FastAPI -->
+          <span class="skill-tag" style="--clr:#059669">
+            <svg class="skill-logo" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="10" cy="10" r="9" fill="#059669"/>
+              <path d="M11.5 2.5L7 11L10.5 11L8.5 17.5L14 9L10.5 9Z" fill="white"/>
+            </svg>
+            FastAPI
+          </span>
+
+          <!-- REST APIs -->
+          <span class="skill-tag" style="--clr:#6C63FF">
+            <svg class="skill-logo" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+              <path d="M7 4L3 10L7 16" stroke="#6C63FF" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M13 4L17 10L13 16" stroke="#6C63FF" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+              <line x1="11" y1="3" x2="9" y2="17" stroke="#6C63FF" stroke-width="1.8" stroke-linecap="round"/>
+            </svg>
+            REST APIs
+          </span>
+
+        </div>
+      </div>
+
+      <!-- ── Databases ── -->
+      <div class="skill-category doodle-card">
+        <div class="category-header">
+          <svg viewBox="0 0 40 40" class="cat-icon"><circle cx="20" cy="20" r="18" stroke="#4ECDC4" stroke-width="2" fill="#4ECDC422" stroke-dasharray="5 2"/><text x="50%" y="55%" dominant-baseline="middle" text-anchor="middle" font-size="18">🗄️</text></svg>
+          <h3>Databases</h3>
+        </div>
+        <div class="skill-tags">
+
+          <!-- PostgreSQL -->
+          <span class="skill-tag" style="--clr:#336791">
+            <svg class="skill-logo" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+              <!-- Head + body -->
+              <circle cx="10.5" cy="8.5" r="6.5" fill="#336791"/>
+              <ellipse cx="4" cy="10" rx="2.5" ry="4.5" fill="#336791"/>
+              <!-- Trunk -->
+              <path d="M3 14.5Q1.5 17 3 19" stroke="#336791" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+              <!-- Eye -->
+              <circle cx="13" cy="6.5" r="1.3" fill="white"/>
+              <circle cx="13" cy="6.5" r="0.6" fill="#336791"/>
+              <!-- Tusk -->
+              <path d="M15.5 10Q17.5 12 16.5 14.5" stroke="#6BA3C4" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+              <!-- Base -->
+              <rect x="7" y="15" width="7" height="2.5" rx="1.2" fill="#336791"/>
+            </svg>
+            PostgreSQL
+          </span>
+
+          <!-- MySQL -->
+          <span class="skill-tag" style="--clr:#4479A1">
+            <svg class="skill-logo" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+              <!-- Dolphin simplified -->
+              <path d="M2 12Q2 7 7 6Q9 5.5 10 7Q13 5 16 7Q18 9 17 12Q15 15 10 15Q5 15 2 12Z" fill="#4479A1"/>
+              <!-- Fin -->
+              <path d="M13 6Q14 3 16 4Q16 6 14 7Z" fill="#F29111"/>
+              <!-- Eye -->
+              <circle cx="6" cy="10" r="1.2" fill="white"/>
+              <circle cx="6" cy="10" r="0.5" fill="#1a1a1a"/>
+              <!-- Tail -->
+              <path d="M2 12Q1 14 2 16Q3 14 4 15" stroke="#4479A1" stroke-width="1.5" fill="#4479A1"/>
+            </svg>
+            MySQL
+          </span>
+
+          <!-- MongoDB -->
+          <span class="skill-tag" style="--clr:#47A248">
+            <svg class="skill-logo" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+              <path d="M10 1Q14.5 5.5 14.5 10.5Q14.5 16 10 19Q5.5 16 5.5 10.5Q5.5 5.5 10 1Z" fill="#47A248"/>
+              <path d="M10 19L10 10" stroke="#2D6A2D" stroke-width="1.8" stroke-linecap="round"/>
+              <path d="M10 10Q8 8 7 6" stroke="#5DBF5D" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+            </svg>
+            MongoDB
+          </span>
+
+          <!-- Redis -->
+          <span class="skill-tag" style="--clr:#DC382D">
+            <svg class="skill-logo" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+              <ellipse cx="10" cy="5"  rx="8" ry="3"   fill="#DC382D"/>
+              <path d="M2 5L2 10Q2 13 10 13Q18 13 18 10L18 5" fill="#A82020"/>
+              <ellipse cx="10" cy="10" rx="8" ry="3"   fill="#DC382D"/>
+              <path d="M2 10L2 15Q2 18 10 18Q18 18 18 15L18 10" fill="#881515"/>
+              <ellipse cx="10" cy="15" rx="8" ry="3"   fill="#DC382D"/>
+            </svg>
+            Redis
+          </span>
+
+        </div>
+      </div>
+
+      <!-- ── DevOps & Cloud ── -->
+      <div class="skill-category doodle-card">
+        <div class="category-header">
+          <svg viewBox="0 0 40 40" class="cat-icon"><circle cx="20" cy="20" r="18" stroke="#FFE66D" stroke-width="2" fill="#FFE66D22" stroke-dasharray="5 2"/><text x="50%" y="55%" dominant-baseline="middle" text-anchor="middle" font-size="18">☁️</text></svg>
+          <h3>DevOps &amp; Cloud</h3>
+        </div>
+        <div class="skill-tags">
+
+          <!-- Docker -->
+          <span class="skill-tag" style="--clr:#2496ED">
+            <svg class="skill-logo" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+              <!-- Whale body -->
+              <path d="M1 13Q1 10 4 10L4 8.5L6.5 8.5L6.5 10L9 10L9 8.5L11.5 8.5L11.5 10Q15 10 16 12Q17 10 17.5 12Q18.5 13 17 14L3 14Q1 14 1 13Z" fill="#2496ED"/>
+              <!-- Containers -->
+              <rect x="4"   y="5.5" width="2.5" height="3" rx="0.4" fill="#2496ED" stroke="white" stroke-width="0.7"/>
+              <rect x="7"   y="5.5" width="2.5" height="3" rx="0.4" fill="#2496ED" stroke="white" stroke-width="0.7"/>
+              <rect x="5.5" y="2.5" width="2.5" height="3" rx="0.4" fill="#2496ED" stroke="white" stroke-width="0.7"/>
+              <!-- Eye -->
+              <circle cx="3.5" cy="12" r="1" fill="white"/>
+              <!-- Spout -->
+              <path d="M17 10Q19 7 18 5" stroke="#2496ED" stroke-width="2" fill="none" stroke-linecap="round"/>
+            </svg>
+            Docker
+          </span>
+
+          <!-- AWS -->
+          <span class="skill-tag" style="--clr:#FF9900">
+            <svg class="skill-logo" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+              <!-- Cloud -->
+              <path d="M15.5 9Q15.5 5.5 12 5.5Q11 3 9 4Q7 2 5 5Q3 5 3 8Q2 9 3 10.5L16 10.5Q17.5 10.5 17.5 9Q17.5 7.5 15.5 9Z" fill="#232F3E"/>
+              <!-- Orange smile-arrow -->
+              <path d="M5 13.5Q7.5 16.5 10 13.5Q12.5 16.5 15 13.5" stroke="#FF9900" stroke-width="2" fill="none" stroke-linecap="round"/>
+              <path d="M14.2 13L15 13.5L14.2 14.5" stroke="#FF9900" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            AWS
+          </span>
+
+          <!-- CI/CD -->
+          <span class="skill-tag" style="--clr:#A8E6CF">
+            <svg class="skill-logo" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+              <path d="M10 2.5A7.5 7.5 0 0 1 17.5 10" stroke="#4ECDC4" stroke-width="2" fill="none" stroke-linecap="round"/>
+              <path d="M10 17.5A7.5 7.5 0 0 1 2.5 10" stroke="#FF6B6B" stroke-width="2" fill="none" stroke-linecap="round"/>
+              <!-- Arrow heads -->
+              <path d="M17.5 10L15 7.5M17.5 10L20 7.8" stroke="#4ECDC4" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+              <path d="M2.5 10L5 12.5M2.5 10L0 12.2" stroke="#FF6B6B" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+            </svg>
+            CI/CD
+          </span>
+
+          <!-- Linux -->
+          <span class="skill-tag" style="--clr:#2C2C2C">
+            <svg class="skill-logo" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+              <!-- Tux body -->
+              <ellipse cx="10" cy="13" rx="5.5" ry="6" fill="#1a1a1a"/>
+              <!-- White belly -->
+              <ellipse cx="10" cy="14" rx="3"   ry="4" fill="#FFFDF5"/>
+              <!-- Head -->
+              <circle cx="10" cy="5.5" r="4.5" fill="#1a1a1a"/>
+              <!-- Eyes -->
+              <circle cx="8.3" cy="4.8" r="1.3" fill="#FCC624"/>
+              <circle cx="11.7" cy="4.8" r="1.3" fill="#FCC624"/>
+              <circle cx="8.3" cy="4.8" r="0.6" fill="#1a1a1a"/>
+              <circle cx="11.7" cy="4.8" r="0.6" fill="#1a1a1a"/>
+              <!-- Beak -->
+              <path d="M8.8 7Q10 8.5 11.2 7Q10 7.8 8.8 7Z" fill="#FF9900"/>
+              <!-- Feet -->
+              <path d="M7 19Q5.5 20 4.5 19" stroke="#FF9900" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+              <path d="M13 19Q14.5 20 15.5 19" stroke="#FF9900" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+            </svg>
+            Linux
+          </span>
+
+        </div>
+      </div>
+
+      <!-- ── Tools ── -->
+      <div class="skill-category doodle-card">
+        <div class="category-header">
+          <svg viewBox="0 0 40 40" class="cat-icon"><circle cx="20" cy="20" r="18" stroke="#6C63FF" stroke-width="2" fill="#6C63FF22" stroke-dasharray="5 2"/><text x="50%" y="55%" dominant-baseline="middle" text-anchor="middle" font-size="18">🛠️</text></svg>
+          <h3>Tools</h3>
+        </div>
+        <div class="skill-tags">
+
+          <!-- Git -->
+          <span class="skill-tag" style="--clr:#F05032">
+            <svg class="skill-logo" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+              <path d="M18.5 9.3L10.8 1.6Q10.1 0.9 9.4 1.6L7.8 3.2L9.9 5.3Q9.1 5.6 8.6 6.3Q8.1 7.1 8.2 8L6 5.8L1.5 10.3Q0.8 11 1.5 11.7L9.2 19.4Q9.9 20.1 10.6 19.4L18.5 11.5Q19.2 10.8 18.5 9.3Z" fill="#F05032"/>
+              <circle cx="7.5" cy="13.5" r="1.6" fill="white"/>
+              <circle cx="13" cy="8.5"  r="1.6" fill="white"/>
+              <line x1="7.5" y1="13.5" x2="13" y2="8.5" stroke="white" stroke-width="1.5"/>
+            </svg>
+            Git
+          </span>
+
+          <!-- GitHub -->
+          <span class="skill-tag" style="--clr:#6e6e6e">
+            <svg class="skill-logo" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+              <path d="M10 1.5C5.3 1.5 1.5 5.3 1.5 10C1.5 13.8 4 17 7.4 18.2C7.8 18.3 8 18 8 17.8L8 16.3C5.8 16.8 5.4 15.3 5.4 15.3C5.1 14.6 4.6 14.3 4.6 14.3C3.9 13.8 4.7 13.8 4.7 13.8C5.5 13.9 5.9 14.6 5.9 14.6C6.6 15.9 7.8 15.5 8.1 15.3C8.2 14.8 8.4 14.4 8.7 14.2C7 14 5.2 13.3 5.2 10.3C5.2 9.4 5.5 8.7 6 8.2C5.9 8 5.6 7.1 6.1 5.9C6.1 5.9 6.8 5.7 8 6.5C8.7 6.3 9.4 6.2 10.1 6.2C10.8 6.2 11.5 6.3 12.2 6.5C13.4 5.7 14.1 5.9 14.1 5.9C14.6 7.1 14.3 8 14.2 8.2C14.7 8.7 15 9.4 15 10.3C15 13.3 13.2 14 11.5 14.2C11.8 14.5 12.1 15.1 12.1 16L12.1 17.8C12.1 18.1 12.2 18.3 12.6 18.2C16 17 18.5 13.8 18.5 10C18.5 5.3 14.7 1.5 10 1.5Z" fill="currentColor"/>
+            </svg>
+            GitHub
+          </span>
+
+          <!-- Postman -->
+          <span class="skill-tag" style="--clr:#FF6C37">
+            <svg class="skill-logo" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="10" cy="10" r="9" fill="#FF6C37"/>
+              <!-- Astronaut / P shape -->
+              <path d="M7 5.5L7 14.5M7 5.5L11.5 5.5Q13.5 5.5 13.5 8Q13.5 10.5 11.5 10.5L7 10.5" stroke="white" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            Postman
+          </span>
+
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ===== PROJECTS ===== -->
+  <section class="section projects" id="projects">
+    <div class="section-header">
+      <svg class="section-doodle-left" viewBox="0 0 80 30"><path d="M5 15 Q20 5 40 15 Q60 25 75 15" stroke="#FFE66D" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg>
+      <h2 class="section-title">My <span class="title-accent">Projects</span></h2>
+      <svg class="section-doodle-right" viewBox="0 0 80 30"><path d="M5 15 Q20 25 40 15 Q60 5 75 15" stroke="#FFE66D" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg>
+    </div>
+
+    <div class="projects-slider">
+      <button class="slider-btn slider-prev" id="proj-prev" aria-label="Previous project">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+      </button>
+      <div class="projects-track-wrap">
+        <div class="projects-track" id="projects-track">
+      <!-- Project 1 -->
+      <article class="project-card doodle-card">
+        <div class="project-thumb" style="--bg:#FF6B6B22">
+          <svg viewBox="0 0 120 80" xmlns="http://www.w3.org/2000/svg">
+            <rect x="10" y="10" width="100" height="60" rx="8" stroke="#FF6B6B" stroke-width="2" fill="#FF6B6B11"/>
+            <circle cx="30" cy="40" r="15" stroke="#FF6B6B" stroke-width="2" fill="#FF6B6B33"/>
+            <path d="M55 25 L110 25 M55 40 L90 40 M55 55 L100 55" stroke="#2C2C2C" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="project-body">
+          <h3 class="project-title">Project Alpha</h3>
+          <p class="project-desc">A high-performance REST API built with FastAPI and PostgreSQL. Handles 10k+ requests/sec with caching via Redis.</p>
+          <div class="project-tech">
+            <span class="tech-pill">FastAPI</span>
+            <span class="tech-pill">PostgreSQL</span>
+            <span class="tech-pill">Redis</span>
+          </div>
+          <div class="project-links">
+            <a href="#" class="proj-link">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+              Code
+            </a>
+            <a href="#" class="proj-link live">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+              Live
+            </a>
+          </div>
+        </div>
+      </article>
+
+      <!-- Project 2 -->
+      <article class="project-card doodle-card">
+        <div class="project-thumb" style="--bg:#4ECDC422">
+          <svg viewBox="0 0 120 80" xmlns="http://www.w3.org/2000/svg">
+            <path d="M10 70 L10 20 Q10 10 20 10 L100 10 Q110 10 110 20 L110 70" stroke="#4ECDC4" stroke-width="2" fill="#4ECDC411"/>
+            <path d="M25 40 L45 55 L75 25 L95 38" stroke="#4ECDC4" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="45" cy="55" r="4" fill="#4ECDC4"/>
+            <circle cx="75" cy="25" r="4" fill="#4ECDC4"/>
+          </svg>
+        </div>
+        <div class="project-body">
+          <h3 class="project-title">Project Beta</h3>
+          <p class="project-desc">Real-time analytics pipeline using Kafka and Elasticsearch. Processes 1M+ events daily with sub-second latency.</p>
+          <div class="project-tech">
+            <span class="tech-pill">Kafka</span>
+            <span class="tech-pill">Elasticsearch</span>
+            <span class="tech-pill">Python</span>
+          </div>
+          <div class="project-links">
+            <a href="#" class="proj-link">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+              Code
+            </a>
+            <a href="#" class="proj-link live">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+              Live
+            </a>
+          </div>
+        </div>
+      </article>
+
+      <!-- Project 3 -->
+      <article class="project-card doodle-card">
+        <div class="project-thumb" style="--bg:#6C63FF22">
+          <svg viewBox="0 0 120 80" xmlns="http://www.w3.org/2000/svg">
+            <rect x="15" y="15" width="35" height="50" rx="4" stroke="#6C63FF" stroke-width="2" fill="#6C63FF11"/>
+            <rect x="65" y="15" width="40" height="22" rx="4" stroke="#6C63FF" stroke-width="2" fill="#6C63FF11"/>
+            <rect x="65" y="43" width="40" height="22" rx="4" stroke="#6C63FF" stroke-width="2" fill="#6C63FF11"/>
+            <path d="M50 40 L65 40" stroke="#6C63FF" stroke-width="2" stroke-dasharray="3 2" stroke-linecap="round"/>
+            <path d="M50 26 L65 26 M50 54 L65 54" stroke="#6C63FF" stroke-width="1.5" stroke-dasharray="3 2" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="project-body">
+          <h3 class="project-title">Project Gamma</h3>
+          <p class="project-desc">Microservices architecture for an e-commerce platform. Docker + Kubernetes deployment on AWS with auto-scaling.</p>
+          <div class="project-tech">
+            <span class="tech-pill">Docker</span>
+            <span class="tech-pill">Kubernetes</span>
+            <span class="tech-pill">AWS</span>
+          </div>
+          <div class="project-links">
+            <a href="#" class="proj-link">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+              Code
+            </a>
+            <a href="#" class="proj-link live">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+              Live
+            </a>
+          </div>
+        </div>
+      </article>
+        </div><!-- /projects-track -->
+      </div><!-- /projects-track-wrap -->
+      <button class="slider-btn slider-next" id="proj-next" aria-label="Next project">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+      </button>
+    </div><!-- /projects-slider -->
+    <div class="slider-dots" id="proj-dots"></div>
+  </section>
+
+  <!-- ===== MY JOURNEY ===== -->
+  <section class="section experience" id="experience">
+    <div class="section-header">
+      <svg class="section-doodle-left" viewBox="0 0 80 30"><path d="M5 15 Q20 5 40 15 Q60 25 75 15" stroke="#6C63FF" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg>
+      <h2 class="section-title">My <span class="title-accent">Journey</span></h2>
+      <svg class="section-doodle-right" viewBox="0 0 80 30"><path d="M5 15 Q20 25 40 15 Q60 5 75 15" stroke="#6C63FF" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg>
+    </div>
+
+    <div class="timeline">
+
+      <!-- ── Job (present) ── -->
+      <div class="timeline-item">
+        <div class="timeline-dot" style="background:var(--accent2)"></div>
+        <div class="timeline-content doodle-card">
+          <div class="timeline-header">
+            <h3>
+              <svg viewBox="0 0 22 22" class="journey-icon"><rect x="2" y="7" width="18" height="13" rx="3" stroke="#4ECDC4" stroke-width="2" fill="none"/><path d="M7 7 V5 Q7 2 11 2 Q15 2 15 5 V7" stroke="#4ECDC4" stroke-width="2" fill="none" stroke-linecap="round"/><line x1="2" y1="13" x2="20" y2="13" stroke="#4ECDC4" stroke-width="1.5" stroke-dasharray="3 2"/></svg>
+              Job
+            </h3>
+            <span class="timeline-date" style="background:var(--accent1);color:#fff">07/2025 – present</span>
+          </div>
+          <p class="company-name">Omniminds consulting, Kolkata</p>
+          <ul class="timeline-list">
+            <li>Senior system engineer</li>
+            <!-- <li>Various type of Ecomerce websites</li> -->
+            <!-- <li>Add your achievements</li> -->
+          </ul>
+        </div>
+      </div>
+
+      <!-- connector arrow -->
+      <div class="journey-arrow">
+        <svg viewBox="0 0 24 40"><line x1="12" y1="0" x2="12" y2="28" stroke="#2C2C2C" stroke-width="2" stroke-dasharray="4 3" stroke-linecap="round"/><path d="M5 22 L12 32 L19 22" stroke="#2C2C2C" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+
+      <!-- ── Job (present) ── -->
+      <div class="timeline-item">
+        <div class="timeline-dot" style="background:var(--accent2)"></div>
+        <div class="timeline-content doodle-card">
+          <div class="timeline-header">
+            <h3>
+              <svg viewBox="0 0 22 22" class="journey-icon"><rect x="2" y="7" width="18" height="13" rx="3" stroke="#4ECDC4" stroke-width="2" fill="none"/><path d="M7 7 V5 Q7 2 11 2 Q15 2 15 5 V7" stroke="#4ECDC4" stroke-width="2" fill="none" stroke-linecap="round"/><line x1="2" y1="13" x2="20" y2="13" stroke="#4ECDC4" stroke-width="1.5" stroke-dasharray="3 2"/></svg>
+              Job
+            </h3>
+            <span class="timeline-date" style="background:var(--accent1);color:#fff">10/2024 – 06/2025</span>
+          </div>
+          <p class="company-name">SEO Craft India, Kolkata</p>
+          <ul class="timeline-list">
+            <li>Senior Php Developer</li>
+            <!-- <li>Various type of Ecomerce websites</li>
+            <li>I learn python</li> -->
+          </ul>
+        </div>
+      </div>
+
+      <!-- connector arrow -->
+      <div class="journey-arrow">
+        <svg viewBox="0 0 24 40"><line x1="12" y1="0" x2="12" y2="28" stroke="#2C2C2C" stroke-width="2" stroke-dasharray="4 3" stroke-linecap="round"/><path d="M5 22 L12 32 L19 22" stroke="#2C2C2C" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+
+      <!-- ── Job (present) ── -->
+      <div class="timeline-item">
+        <div class="timeline-dot" style="background:var(--accent2)"></div>
+        <div class="timeline-content doodle-card">
+          <div class="timeline-header">
+            <h3>
+              <svg viewBox="0 0 22 22" class="journey-icon"><rect x="2" y="7" width="18" height="13" rx="3" stroke="#4ECDC4" stroke-width="2" fill="none"/><path d="M7 7 V5 Q7 2 11 2 Q15 2 15 5 V7" stroke="#4ECDC4" stroke-width="2" fill="none" stroke-linecap="round"/><line x1="2" y1="13" x2="20" y2="13" stroke="#4ECDC4" stroke-width="1.5" stroke-dasharray="3 2"/></svg>
+              Job
+            </h3>
+            <span class="timeline-date" style="background:var(--accent1);color:#fff">05/2021 – 03/2024</span>
+          </div>
+          <p class="company-name">Saregama India Ltd, Kolkata</p>
+          <ul class="timeline-list">
+            <li>Web Application Developer And Executive</li>
+            <!-- <li>Creat various type of application that helps office employees using php, HTML, JavaScript, CSS, and MySQL. Maintain data integrity.</li>
+            <li>Employee of the quater at 2023</li> -->
+          </ul>
+        </div>
+      </div>
+
+      <!-- connector arrow -->
+      <div class="journey-arrow">
+        <svg viewBox="0 0 24 40"><line x1="12" y1="0" x2="12" y2="28" stroke="#2C2C2C" stroke-width="2" stroke-dasharray="4 3" stroke-linecap="round"/><path d="M5 22 L12 32 L19 22" stroke="#2C2C2C" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+
+      <!-- ── Job (present) ── -->
+      <div class="timeline-item">
+        <div class="timeline-dot" style="background:var(--accent2)"></div>
+        <div class="timeline-content doodle-card">
+          <div class="timeline-header">
+            <h3>
+              <svg viewBox="0 0 22 22" class="journey-icon"><rect x="2" y="7" width="18" height="13" rx="3" stroke="#4ECDC4" stroke-width="2" fill="none"/><path d="M7 7 V5 Q7 2 11 2 Q15 2 15 5 V7" stroke="#4ECDC4" stroke-width="2" fill="none" stroke-linecap="round"/><line x1="2" y1="13" x2="20" y2="13" stroke="#4ECDC4" stroke-width="1.5" stroke-dasharray="3 2"/></svg>
+              Job
+            </h3>
+            <span class="timeline-date" style="background:var(--accent1);color:#fff">2019 – 04/2021</span>
+          </div>
+          <p class="company-name">AM Infotrix, Kolkata</p>
+          <ul class="timeline-list">
+            <li>Android Developer(Hybrid)</li>
+            <!-- <li>Project lead of Mobile development using php, HTML, JavaScript, CSS, and MySQL.</li>
+            <li>Add your achievements</li> -->
+          </ul>
+        </div>
+      </div>
+
+      <!-- connector arrow -->
+      <div class="journey-arrow">
+        <svg viewBox="0 0 24 40"><line x1="12" y1="0" x2="12" y2="28" stroke="#2C2C2C" stroke-width="2" stroke-dasharray="4 3" stroke-linecap="round"/><path d="M5 22 L12 32 L19 22" stroke="#2C2C2C" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+
+      <!-- ── Post graduation ── -->
+      <div class="timeline-item">
+        <div class="timeline-dot" style="background:var(--accent5)"></div>
+        <div class="timeline-content doodle-card">
+          <div class="timeline-header">
+            <h3>
+              <svg viewBox="0 0 22 22" class="journey-icon"><path d="M11 2 L20 7 L11 12 L2 7 Z" stroke="#FF8B94" stroke-width="2" fill="none" stroke-linejoin="round"/><path d="M5 9.5 L5 16 Q11 20 17 16 L17 9.5" stroke="#FF8B94" stroke-width="2" fill="none" stroke-linecap="round"/><line x1="20" y1="7" x2="20" y2="14" stroke="#FF8B94" stroke-width="2" stroke-linecap="round"/></svg>
+              Post graduation
+            </h3>
+            <span class="timeline-date" style="background:var(--accent6);color:#fff">2015 – 2018</span>
+          </div>
+          <p class="company-name">AOT, Adisaptagarm, WestBengal</p>
+          <ul class="timeline-list">
+            <li>Degree name — MCA</li>
+            <!-- <li>Add your college achievements</li>
+            <li>Projects, clubs, hackathons etc.</li> -->
+          </ul>
+        </div>
+      </div>
+
+      <!-- ── Graduation ── -->
+      <div class="timeline-item">
+        <div class="timeline-dot" style="background:var(--accent5)"></div>
+        <div class="timeline-content doodle-card">
+          <div class="timeline-header">
+            <h3>
+              <svg viewBox="0 0 22 22" class="journey-icon"><path d="M11 2 L20 7 L11 12 L2 7 Z" stroke="#FF8B94" stroke-width="2" fill="none" stroke-linejoin="round"/><path d="M5 9.5 L5 16 Q11 20 17 16 L17 9.5" stroke="#FF8B94" stroke-width="2" fill="none" stroke-linecap="round"/><line x1="20" y1="7" x2="20" y2="14" stroke="#FF8B94" stroke-width="2" stroke-linecap="round"/></svg>
+              Graduation
+            </h3>
+            <span class="timeline-date" style="background:var(--accent6);color:#fff">2011 – 2014</span>
+          </div>
+          <p class="company-name">GNIT, Sodepur, WestBengal</p>
+          <ul class="timeline-list">
+            <li>Degree name — BCA</li>
+            <!-- <li>Add your college achievements</li> -->
+            <!-- <li>Projects, clubs, hackathons etc.</li> -->
+          </ul>
+        </div>
+      </div>
+
+      <!-- connector arrow -->
+      <div class="journey-arrow">
+        <svg viewBox="0 0 24 40"><line x1="12" y1="0" x2="12" y2="28" stroke="#2C2C2C" stroke-width="2" stroke-dasharray="4 3" stroke-linecap="round"/><path d="M5 22 L12 32 L19 22" stroke="#2C2C2C" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+
+      <!-- ── School ── -->
+      <div class="timeline-item">
+        <div class="timeline-dot" style="background:var(--accent3)"></div>
+        <div class="timeline-content doodle-card">
+          <div class="timeline-header">
+            <h3>
+              <svg viewBox="0 0 22 22" class="journey-icon"><rect x="3" y="4" width="16" height="15" rx="2" stroke="#FFE66D" stroke-width="2" fill="none"/><line x1="7" y1="9"  x2="15" y2="9"  stroke="#FFE66D" stroke-width="1.5" stroke-linecap="round"/><line x1="7" y1="13" x2="15" y2="13" stroke="#FFE66D" stroke-width="1.5" stroke-linecap="round"/><line x1="7" y1="4"  x2="7"  y2="2"  stroke="#FFE66D" stroke-width="2"   stroke-linecap="round"/><line x1="15" y1="4" x2="15" y2="2"  stroke="#FFE66D" stroke-width="2"   stroke-linecap="round"/></svg>
+              School
+            </h3>
+            <span class="timeline-date" style="background:var(--accent4);color:#2C2C2C">2009 – 2011</span>
+          </div>
+          <p class="company-name">Bibhukinkar highschool, Ichapur, Westbengal</p>
+          <ul class="timeline-list">
+            <li> 12th , Pure science (Maths, physics, Biology, Chemistry)</li>
+            <!-- <li>Add any notable achievements</li> -->
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ===== HOBBIES ===== -->
+  <section class="section hobbies" id="hobbies">
+    <div class="section-header">
+      <svg class="section-doodle-left" viewBox="0 0 80 30"><path d="M5 15 Q20 5 40 15 Q60 25 75 15" stroke="#FF8B94" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg>
+      <h2 class="section-title">My <span class="title-accent">Hobbies</span></h2>
+      <svg class="section-doodle-right" viewBox="0 0 80 30"><path d="M5 15 Q20 25 40 15 Q60 5 75 15" stroke="#FF8B94" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg>
+    </div>
+    <p class="hobbies-intro">When I'm not writing code, here's where you'll find me ✦</p>
+
+    <div class="hobbies-grid">
+
+      <!-- ── Chess ── -->
+      <div class="hobby-card doodle-card" style="--card-clr:#6C63FF;--card-bg:#6C63FF">
+        <div class="hobby-glow"></div>
+        <div class="hobby-icon-wrap">
+          <!-- Doodle ring -->
+          <svg class="hobby-ring" viewBox="0 0 160 160"><path d="M80 6 Q118 4 138 32 Q162 62 155 98 Q148 136 116 150 Q80 168 46 153 Q10 136 5 98 Q0 58 26 30 Q48 4 80 6Z" stroke="currentColor" stroke-width="2.5" fill="none" stroke-dasharray="7 4" opacity="0.5"/></svg>
+          <!-- Chess piece SVG -->
+          <svg class="hobby-svg" viewBox="0 0 120 140" xmlns="http://www.w3.org/2000/svg">
+            <!-- Board -->
+            <rect x="15" y="115" width="90" height="18" rx="5" stroke="#2C2C2C" stroke-width="2.5" fill="#E8D5A3"/>
+            <rect x="25" y="108" width="70" height="10" rx="3" stroke="#2C2C2C" stroke-width="2" fill="#D4B896"/>
+            <!-- Knight body -->
+            <path d="M52 108 L52 85 Q52 75 45 68 Q38 60 40 50 Q42 38 55 33 Q62 30 68 33 Q78 28 82 35 Q88 42 84 52 Q80 62 73 68 Q67 74 68 85 L68 108 Z" stroke="#2C2C2C" stroke-width="2.5" fill="#F5F5F5" stroke-linejoin="round"/>
+            <!-- Knight head -->
+            <path d="M48 55 Q38 48 36 38 Q35 28 42 24 Q50 18 58 22 Q62 15 70 16 Q80 17 84 26 Q90 36 84 46 Q78 56 68 58 Q60 60 52 56 Z" stroke="#2C2C2C" stroke-width="2.5" fill="#FFFDF5" stroke-linejoin="round"/>
+            <!-- Eye -->
+            <circle cx="56" cy="36" r="3.5" fill="#2C2C2C"/>
+            <circle cx="57.2" cy="34.8" r="1.2" fill="white"/>
+            <!-- Mane -->
+            <path d="M68 22 Q74 18 80 22 Q84 30 80 36 Q76 28 70 28 Q66 30 68 36" stroke="#2C2C2C" stroke-width="2" fill="#DDD" stroke-linejoin="round"/>
+            <!-- Nostril -->
+            <circle cx="48" cy="46" r="2" fill="#BBB"/>
+            <!-- Crown on top -->
+            <path d="M50 22 L48 12 L56 18 L60 8 L64 18 L72 12 L70 22" stroke="#2C2C2C" stroke-width="2" fill="#FFE66D" stroke-linejoin="round"/>
+            <!-- Sparkle -->
+            <path d="M90 20 L92 26 L98 26 L93 30 L95 36 L90 32 L85 36 L87 30 L82 26 L88 26Z" stroke="#6C63FF" stroke-width="1.5" fill="#6C63FF33"/>
+            <!-- Chess board pattern below -->
+            <rect x="30" y="117" width="10" height="8" fill="#8B6914" opacity="0.5"/>
+            <rect x="50" y="117" width="10" height="8" fill="#8B6914" opacity="0.5"/>
+            <rect x="70" y="117" width="10" height="8" fill="#8B6914" opacity="0.5"/>
+          </svg>
+        </div>
+        <div class="hobby-label">
+          <h3>Chess</h3>
+          <p>Crazy for strategy &amp; mind battles ♟</p>
+        </div>
+        <div class="hobby-doodle-tag">♟ Grandmaster mindset</div>
+      </div>
+
+      <!-- ── Bike Riding ── -->
+      <div class="hobby-card doodle-card" style="--card-clr:#FF6B6B;--card-bg:#FF6B6B">
+        <div class="hobby-glow"></div>
+        <div class="hobby-icon-wrap">
+          <svg class="hobby-ring" viewBox="0 0 160 160"><path d="M80 6 Q118 4 138 32 Q162 62 155 98 Q148 136 116 150 Q80 168 46 153 Q10 136 5 98 Q0 58 26 30 Q48 4 80 6Z" stroke="currentColor" stroke-width="2.5" fill="none" stroke-dasharray="7 4" opacity="0.5"/></svg>
+          <svg class="hobby-svg" viewBox="0 0 150 120" xmlns="http://www.w3.org/2000/svg">
+            <!-- ── REAR WHEEL ── -->
+            <circle cx="34" cy="86" r="26" stroke="#2C2C2C" stroke-width="2.8" fill="#EAEAEA"/>
+            <circle cx="34" cy="86" r="18" stroke="#2C2C2C" stroke-width="1.5" fill="#D0D0D0"/>
+            <!-- Spokes rear -->
+            <line x1="34" y1="68" x2="34" y2="104" stroke="#2C2C2C" stroke-width="1.5"/>
+            <line x1="16" y1="86" x2="52" y2="86" stroke="#2C2C2C" stroke-width="1.5"/>
+            <line x1="21" y1="73" x2="47" y2="99" stroke="#2C2C2C" stroke-width="1.5"/>
+            <line x1="47" y1="73" x2="21" y2="99" stroke="#2C2C2C" stroke-width="1.5"/>
+            <circle cx="34" cy="86" r="5" fill="#2C2C2C"/>
+
+            <!-- ── FRONT WHEEL ── -->
+            <circle cx="116" cy="86" r="26" stroke="#2C2C2C" stroke-width="2.8" fill="#EAEAEA"/>
+            <circle cx="116" cy="86" r="18" stroke="#2C2C2C" stroke-width="1.5" fill="#D0D0D0"/>
+            <!-- Spokes front -->
+            <line x1="116" y1="68" x2="116" y2="104" stroke="#2C2C2C" stroke-width="1.5"/>
+            <line x1="98"  y1="86" x2="134" y2="86" stroke="#2C2C2C" stroke-width="1.5"/>
+            <line x1="103" y1="73" x2="129" y2="99" stroke="#2C2C2C" stroke-width="1.5"/>
+            <line x1="129" y1="73" x2="103" y2="99" stroke="#2C2C2C" stroke-width="1.5"/>
+            <circle cx="116" cy="86" r="5" fill="#2C2C2C"/>
+
+            <!-- ── SWING-ARM / CHAIN STAY ── -->
+            <path d="M34 82 L70 74" stroke="#2C2C2C" stroke-width="2.5" stroke-linecap="round"/>
+
+            <!-- ── ENGINE BLOCK ── -->
+            <rect x="54" y="68" width="28" height="22" rx="4" stroke="#2C2C2C" stroke-width="2" fill="#BBBBC8"/>
+            <rect x="58" y="72" width="8"  height="6"  rx="1" stroke="#2C2C2C" stroke-width="1.2" fill="#999"/>
+            <rect x="70" y="72" width="8"  height="6"  rx="1" stroke="#2C2C2C" stroke-width="1.2" fill="#999"/>
+
+            <!-- ── EXHAUST PIPE ── -->
+            <path d="M54 84 Q44 88 38 88 Q28 88 22 92" stroke="#2C2C2C" stroke-width="3" fill="none" stroke-linecap="round"/>
+            <path d="M22 92 L14 92" stroke="#888" stroke-width="4" stroke-linecap="round"/>
+            <!-- Exhaust smoke -->
+            <circle cx="10" cy="88" r="4"  stroke="#AAA" stroke-width="1.2" fill="none" opacity="0.55"/>
+            <circle cx="5"  cy="82" r="3"  stroke="#AAA" stroke-width="1.2" fill="none" opacity="0.35"/>
+            <circle cx="2"  cy="75" r="2"  stroke="#AAA" stroke-width="1"   fill="none" opacity="0.2"/>
+
+            <!-- ── FUEL TANK ── -->
+            <path d="M60 46 Q72 38 85 42 Q94 46 92 60 L60 62 Z" stroke="#2C2C2C" stroke-width="2.2" fill="#FF6B6B" stroke-linejoin="round"/>
+            <!-- Tank shine -->
+            <path d="M66 48 Q74 43 82 46" stroke="white" stroke-width="1.5" fill="none" stroke-linecap="round" opacity="0.5"/>
+            <!-- Tank cap -->
+            <ellipse cx="72" cy="46" rx="5" ry="3" stroke="#2C2C2C" stroke-width="1.5" fill="#CC3333"/>
+
+            <!-- ── SEAT / TAIL FAIRING ── -->
+            <path d="M60 62 Q50 60 44 64 Q40 68 44 72 Q50 74 60 72 Z" stroke="#2C2C2C" stroke-width="2" fill="#CC2222" stroke-linejoin="round"/>
+            <path d="M60 62 L82 62 Q88 62 88 68 Q88 74 80 74 L60 72 Z" stroke="#2C2C2C" stroke-width="2" fill="#DD3333" stroke-linejoin="round"/>
+            <!-- Seat pad -->
+            <path d="M52 63 Q66 60 78 63 Q66 68 52 66 Z" fill="#1a1a1a" stroke="#2C2C2C" stroke-width="1.2"/>
+
+            <!-- ── FRONT FORK ── -->
+            <path d="M92 60 L110 76" stroke="#2C2C2C" stroke-width="3" stroke-linecap="round"/>
+            <path d="M88 58 L106 74" stroke="#2C2C2C" stroke-width="3" stroke-linecap="round"/>
+
+            <!-- ── FRONT FAIRING / HEADLIGHT ── -->
+            <path d="M86 44 Q96 38 104 44 Q110 50 106 58 Q100 64 90 60 Q82 56 86 44Z" stroke="#2C2C2C" stroke-width="2" fill="#CC2222" stroke-linejoin="round"/>
+            <ellipse cx="96" cy="52" rx="7" ry="6" stroke="#FFE66D" stroke-width="1.8" fill="#FFE66D55"/>
+            <ellipse cx="96" cy="52" rx="4" ry="3.5" fill="#FFE66D"/>
+
+            <!-- ── HANDLEBARS ── -->
+            <path d="M88 44 Q90 36 98 34 Q104 32 106 36" stroke="#2C2C2C" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+            <path d="M98 34 L102 28 M98 34 L94 28" stroke="#2C2C2C" stroke-width="2" stroke-linecap="round"/>
+
+            <!-- ── MAIN FRAME SPINE ── -->
+            <path d="M60 46 L72 74" stroke="#2C2C2C" stroke-width="2" stroke-linecap="round" opacity="0.5"/>
+
+            <!-- ── SPEED LINES ── -->
+            <path d="M6 96 L22 96 M10 101 L24 101 M4 91 L18 91" stroke="#FF6B6B" stroke-width="2" stroke-linecap="round" opacity="0.55"/>
+
+            <!-- ── STAR SPARKLE ── -->
+            <path d="M136 22 L138 29 L145 29 L139 33 L141 40 L136 36 L131 40 L133 33 L127 29 L134 29Z" stroke="#FFE66D" stroke-width="1.5" fill="#FFE66D44"/>
+          </svg>
+        </div>
+        <div class="hobby-label">
+          <h3>Bike Riding</h3>
+          <p>Born to ride, forced to work 🏍</p>
+        </div>
+        <div class="hobby-doodle-tag">🏍 Full throttle always</div>
+      </div>
+
+      <!-- ── Photography ── -->
+      <div class="hobby-card doodle-card" style="--card-clr:#4ECDC4;--card-bg:#4ECDC4">
+        <div class="hobby-glow"></div>
+        <div class="hobby-icon-wrap">
+          <svg class="hobby-ring" viewBox="0 0 160 160"><path d="M80 6 Q118 4 138 32 Q162 62 155 98 Q148 136 116 150 Q80 168 46 153 Q10 136 5 98 Q0 58 26 30 Q48 4 80 6Z" stroke="currentColor" stroke-width="2.5" fill="none" stroke-dasharray="7 4" opacity="0.5"/></svg>
+          <svg class="hobby-svg" viewBox="0 0 130 110" xmlns="http://www.w3.org/2000/svg">
+            <!-- Camera body -->
+            <rect x="15" y="35" width="100" height="68" rx="10" stroke="#2C2C2C" stroke-width="2.5" fill="#2C2C2C"/>
+            <rect x="20" y="40" width="90" height="58" rx="7" stroke="#2C2C2C" stroke-width="1.5" fill="#3A3A4A"/>
+            <!-- Viewfinder hump -->
+            <path d="M42 35 L42 24 Q42 18 50 18 L80 18 Q88 18 88 24 L88 35 Z" stroke="#2C2C2C" stroke-width="2.5" fill="#2C2C2C"/>
+            <!-- Lens outer -->
+            <circle cx="65" cy="68" r="26" stroke="#4ECDC4" stroke-width="3" fill="#1a1a2e"/>
+            <!-- Lens inner rings -->
+            <circle cx="65" cy="68" r="20" stroke="#4ECDC4" stroke-width="1.5" fill="none" opacity="0.6"/>
+            <circle cx="65" cy="68" r="13" stroke="#4ECDC4" stroke-width="2" fill="#0d0d1a"/>
+            <circle cx="65" cy="68" r="7" stroke="#4ECDC4" stroke-width="1.5" fill="#4ECDC422"/>
+            <!-- Lens shine -->
+            <circle cx="58" cy="61" r="3" fill="white" opacity="0.3"/>
+            <!-- Flash -->
+            <rect x="25" y="42" width="18" height="12" rx="3" stroke="#FFE66D" stroke-width="2" fill="#FFE66D33"/>
+            <!-- Shutter button -->
+            <circle cx="95" cy="28" r="6" stroke="#2C2C2C" stroke-width="2" fill="#FF6B6B"/>
+            <!-- Grip lines -->
+            <path d="M108 45 Q112 50 108 55 M108 55 Q112 60 108 65 M108 65 Q112 70 108 75" stroke="#555" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+            <!-- Flash sparkle -->
+            <path d="M22 30 L25 18 L20 26 L28 16" stroke="#FFE66D" stroke-width="2" fill="none" stroke-linecap="round"/>
+            <!-- Photo frame doodle corner -->
+            <path d="M112 88 L120 88 L120 100 M18 88 L10 88 L10 100 M18 48 L10 48 L10 36 M112 48 L120 48 L120 36" stroke="#4ECDC4" stroke-width="1.5" fill="none" stroke-linecap="round" opacity="0.5"/>
+          </svg>
+        </div>
+        <div class="hobby-label">
+          <h3>Photography</h3>
+          <p>Capturing life, one frame at a time 📸</p>
+        </div>
+        <div class="hobby-doodle-tag">📸 Click. Click. Click.</div>
+      </div>
+
+      <!-- ── Chef ── -->
+      <div class="hobby-card doodle-card" style="--card-clr:#FF9A3C;--card-bg:#FF9A3C">
+        <div class="hobby-glow"></div>
+        <div class="hobby-icon-wrap">
+          <svg class="hobby-ring" viewBox="0 0 160 160"><path d="M80 6 Q118 4 138 32 Q162 62 155 98 Q148 136 116 150 Q80 168 46 153 Q10 136 5 98 Q0 58 26 30 Q48 4 80 6Z" stroke="currentColor" stroke-width="2.5" fill="none" stroke-dasharray="7 4" opacity="0.5"/></svg>
+          <svg class="hobby-svg" viewBox="0 0 130 130" xmlns="http://www.w3.org/2000/svg">
+            <!-- Chef hat -->
+            <path d="M45 55 Q45 30 65 26 Q85 22 85 30" stroke="#2C2C2C" stroke-width="2.5" fill="#FFFDF5" stroke-linejoin="round"/>
+            <path d="M85 30 Q98 22 105 32 Q112 42 105 52 Q100 60 90 58 L40 58 Q30 58 25 50 Q20 40 28 32 Q36 24 45 30" stroke="#2C2C2C" stroke-width="2.5" fill="#FFFDF5" stroke-linejoin="round"/>
+            <!-- Hat brim -->
+            <rect x="36" y="56" width="58" height="12" rx="4" stroke="#2C2C2C" stroke-width="2" fill="#F0EAD0"/>
+            <!-- Hat detail lines -->
+            <path d="M50 45 Q52 35 60 33 M75 32 Q82 30 86 38" stroke="#DDD" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+            <!-- Pot body -->
+            <ellipse cx="65" cy="102" rx="36" ry="10" stroke="#2C2C2C" stroke-width="2.5" fill="#CD853F"/>
+            <rect x="29" y="84" width="72" height="20" rx="4" stroke="#2C2C2C" stroke-width="2.5" fill="#CD853F"/>
+            <ellipse cx="65" cy="84" rx="36" ry="9" stroke="#2C2C2C" stroke-width="2.5" fill="#DEB887"/>
+            <!-- Pot handles -->
+            <path d="M29 90 Q18 90 18 98 Q18 106 29 106" stroke="#2C2C2C" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+            <path d="M101 90 Q112 90 112 98 Q112 106 101 106" stroke="#2C2C2C" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+            <!-- Steam puffs -->
+            <path d="M50 80 Q46 72 50 64 Q54 56 50 48" stroke="#4ECDC4" stroke-width="2" fill="none" stroke-linecap="round" opacity="0.7"/>
+            <path d="M65 78 Q61 68 65 58" stroke="#4ECDC4" stroke-width="2" fill="none" stroke-linecap="round" opacity="0.7"/>
+            <path d="M80 80 Q76 70 80 60 Q84 50 80 42" stroke="#4ECDC4" stroke-width="2" fill="none" stroke-linecap="round" opacity="0.7"/>
+            <!-- Stars around -->
+            <path d="M110 68 L112 74 L118 74 L113 78 L115 84 L110 80 L105 84 L107 78 L102 74 L108 74Z" stroke="#FFE66D" stroke-width="1.5" fill="#FFE66D44" opacity="0.8"/>
+            <circle cx="18" cy="72" r="5" stroke="#FF8B94" stroke-width="1.5" fill="none"/>
+          </svg>
+        </div>
+        <div class="hobby-label">
+          <h3>Chef</h3>
+          <p>Cooking up code &amp; cuisines 👨‍🍳</p>
+        </div>
+        <div class="hobby-doodle-tag">👨‍🍳 Secret recipe inside</div>
+      </div>
+
+      <!-- ── Gamer ── -->
+      <div class="hobby-card doodle-card" style="--card-clr:#A8E6CF;--card-bg:#A8E6CF">
+        <div class="hobby-glow"></div>
+        <div class="hobby-icon-wrap">
+          <svg class="hobby-ring" viewBox="0 0 160 160"><path d="M80 6 Q118 4 138 32 Q162 62 155 98 Q148 136 116 150 Q80 168 46 153 Q10 136 5 98 Q0 58 26 30 Q48 4 80 6Z" stroke="currentColor" stroke-width="2.5" fill="none" stroke-dasharray="7 4" opacity="0.5"/></svg>
+          <svg class="hobby-svg" viewBox="0 0 140 110" xmlns="http://www.w3.org/2000/svg">
+            <!-- Controller body -->
+            <path d="M22 48 Q18 38 22 28 Q28 16 42 16 L98 16 Q112 16 118 28 Q122 38 118 48 L108 80 Q100 95 88 95 Q78 95 74 85 Q70 78 70 78 Q70 78 70 78 Q70 78 70 85 Q66 95 52 95 Q40 95 32 80 Z" stroke="#2C2C2C" stroke-width="2.5" fill="#2C2C3E" stroke-linejoin="round"/>
+            <!-- Left D-pad -->
+            <rect x="30" y="38" width="10" height="28" rx="3" fill="#A8E6CF" stroke="#2C2C2C" stroke-width="1.5"/>
+            <rect x="22" y="46" width="26" height="12" rx="3" fill="#A8E6CF" stroke="#2C2C2C" stroke-width="1.5"/>
+            <!-- Right buttons -->
+            <circle cx="98" cy="42" r="7" fill="#FF6B6B" stroke="#2C2C2C" stroke-width="1.5"/>
+            <circle cx="84" cy="52" r="7" fill="#FFE66D" stroke="#2C2C2C" stroke-width="1.5"/>
+            <circle cx="112" cy="52" r="7" fill="#4ECDC4" stroke="#2C2C2C" stroke-width="1.5"/>
+            <circle cx="98" cy="62" r="7" fill="#A8E6CF" stroke="#2C2C2C" stroke-width="1.5"/>
+            <!-- Button symbols -->
+            <text x="98" y="46" text-anchor="middle" dominant-baseline="middle" font-size="8" fill="white" font-weight="bold">▲</text>
+            <text x="84" y="56" text-anchor="middle" dominant-baseline="middle" font-size="8" fill="#2C2C2C" font-weight="bold">■</text>
+            <text x="112" y="56" text-anchor="middle" dominant-baseline="middle" font-size="8" fill="white" font-weight="bold">○</text>
+            <text x="98" y="66" text-anchor="middle" dominant-baseline="middle" font-size="8" fill="#2C2C2C" font-weight="bold">✕</text>
+            <!-- Analog sticks -->
+            <circle cx="48" cy="68" r="9" fill="#555" stroke="#2C2C2C" stroke-width="1.5"/>
+            <circle cx="48" cy="68" r="5" fill="#777"/>
+            <circle cx="92" cy="30" r="9" fill="#555" stroke="#2C2C2C" stroke-width="1.5"/>
+            <circle cx="92" cy="30" r="5" fill="#777"/>
+            <!-- Center buttons -->
+            <rect x="60" y="33" width="10" height="6" rx="2" fill="#888" stroke="#2C2C2C" stroke-width="1"/>
+            <rect x="72" y="33" width="10" height="6" rx="2" fill="#888" stroke="#2C2C2C" stroke-width="1"/>
+            <!-- Glow/sparkle effects -->
+            <path d="M16 25 L18 19 L20 25 L26 25 L21 29 L23 35 L18 31 L13 35 L15 29 L10 25Z" stroke="#A8E6CF" stroke-width="1.5" fill="#A8E6CF33"/>
+            <path d="M120 20 L121 16 L122 20 L126 20 L123 22 L124 26 L121 24 L118 26 L119 22 L116 20Z" stroke="#FFE66D" stroke-width="1.5" fill="#FFE66D44"/>
+            <!-- Pixel art deco -->
+            <rect x="14" y="62" width="4" height="4" fill="#6C63FF" opacity="0.5"/>
+            <rect x="18" y="62" width="4" height="4" fill="#6C63FF" opacity="0.3"/>
+            <rect x="120" y="62" width="4" height="4" fill="#FF6B6B" opacity="0.5"/>
+            <rect x="124" y="62" width="4" height="4" fill="#FF6B6B" opacity="0.3"/>
+          </svg>
+        </div>
+        <div class="hobby-label">
+          <h3>Gamer</h3>
+          <p>Press start to begin the fun 🎮</p>
+        </div>
+        <div class="hobby-doodle-tag">🎮 Respawn. Retry. Win.</div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ===== CONTACT ===== -->
+  <section class="section contact" id="contact">
+    <div class="section-header">
+      <svg class="section-doodle-left" viewBox="0 0 80 30"><path d="M5 15 Q20 5 40 15 Q60 25 75 15" stroke="#FF8B94" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg>
+      <h2 class="section-title">Let's <span class="title-accent">Connect!</span></h2>
+      <svg class="section-doodle-right" viewBox="0 0 80 30"><path d="M5 15 Q20 25 40 15 Q60 5 75 15" stroke="#FF8B94" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg>
+    </div>
+
+    <div class="contact-grid">
+      <div class="contact-info doodle-card">
+        <p class="contact-intro">Got a project in mind or want to collaborate? Drop me a message!</p>
+        <div class="contact-links">
+          <a href="mailto:paul21saurabh@gmail.com" class="contact-item">
+            <svg class="contact-icon" viewBox="0 0 40 40"><rect x="4" y="8" width="32" height="24" rx="4" stroke="#FF6B6B" stroke-width="2" fill="#FF6B6B22"/><path d="M4 10 L20 22 L36 10" stroke="#FF6B6B" stroke-width="2" fill="none" stroke-linecap="round"/></svg>
+            <span>paul21saurabh@gmail.com</span>
+          </a>
+          <a href="https://www.linkedin.com/in/saurabh-paul-5805341a7" target="_blank" rel="noopener noreferrer" class="contact-item">
+            <svg class="contact-icon" viewBox="0 0 40 40"><path d="M8 38 C8 38 8 20 20 20 C32 20 32 38 32 38" stroke="#4ECDC4" stroke-width="2" fill="none"/><circle cx="20" cy="12" r="8" stroke="#4ECDC4" stroke-width="2" fill="#4ECDC422"/></svg>
+            <span>LinkedIn Profile</span>
+          </a>
+          <a href="https://github.com/Saurabh21Paul" target="_blank" rel="noopener noreferrer" class="contact-item">
+            <svg class="contact-icon" viewBox="0 0 40 40"><path d="M20 5 C10 5 4 11 4 20 C4 27.4 8.7 33.7 15.4 35.7 C16.2 35.9 16.5 35.4 16.5 34.9 L16.5 32 C12 33 11 30 11 30 C10.3 28.2 9.2 27.7 9.2 27.7 C7.7 26.7 9.3 26.7 9.3 26.7 C11 26.8 11.9 28.4 11.9 28.4 C13.4 30.8 15.8 30.1 16.6 29.7 C16.8 28.6 17.2 27.9 17.7 27.5 C14 27.1 10.2 25.7 10.2 19.5 C10.2 17.7 10.8 16.3 11.9 15.1 C11.7 14.7 11.1 13.1 12.1 10.9 C12.1 10.9 13.5 10.5 16.5 12.5 C17.8 12.2 19.1 12 20.5 12 C21.9 12 23.2 12.2 24.5 12.5 C27.5 10.5 28.9 10.9 28.9 10.9 C29.9 13.1 29.3 14.7 29.1 15.1 C30.2 16.3 30.8 17.7 30.8 19.5 C30.8 25.7 27 27.1 23.3 27.5 C23.9 28 24.5 29.1 24.5 30.8 L24.5 34.9 C24.5 35.4 24.8 35.9 25.6 35.7 C32.3 33.7 37 27.4 37 20 C37 11 31 5 20 5Z" stroke="#6C63FF" stroke-width="1.5" fill="#6C63FF22"/></svg>
+            <span>Saurabh21Paul</span>
+          </a>
+          <a href="https://x.com/Saurabh55355881" target="_blank" rel="noopener noreferrer" class="contact-item">
+            <svg class="contact-icon" viewBox="0 0 40 40">
+              <rect x="4" y="4" width="32" height="32" rx="7" stroke="#2C2C2C" stroke-width="2" fill="#1a1a1a"/>
+              <path d="M8 8 L21.5 21 L8 32 L11.8 32 L23.2 23 L32 32 L36 32 L22 20.5 L35 8 L31.2 8 L20.2 17.5 L12 8 Z" fill="white"/>
+            </svg>
+            <span>Twitter / X</span>
+          </a>
+        </div>
+      </div>
+
+      <form class="contact-form doodle-card" id="contact-form">
+        <div class="form-group">
+          <label for="name">Your Name</label>
+          <div class="input-wrap">
+            <input type="text" id="name" name="name" placeholder="Doodle your name..." required autocomplete="off"/>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="email">Your Email</label>
+          <div class="input-wrap">
+            <input type="email" id="email" name="email" placeholder="your@email.com" required autocomplete="off"/>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="message">Message</label>
+          <div class="input-wrap">
+            <textarea id="message" name="message" rows="4" placeholder="Write your message here..." required></textarea>
+          </div>
+        </div>
+        <button type="submit" class="btn-submit">
+          <svg viewBox="0 0 160 48" class="submit-bg"><path d="M8 24 Q8 8 20 8 L140 8 Q152 8 152 24 Q152 40 140 40 L20 40 Q8 40 8 24Z" stroke="#2C2C2C" stroke-width="2" fill="#FF6B6B" stroke-linecap="round"/></svg>
+          <span>Send Message ✈️</span>
+        </button>
+      </form>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <div class="footer-doodles" aria-hidden="true">
+      <svg class="footer-wave" viewBox="0 0 1440 80" preserveAspectRatio="none"><path d="M0 40 Q180 0 360 40 Q540 80 720 40 Q900 0 1080 40 Q1260 80 1440 40 L1440 80 L0 80 Z" fill="#2C2C2C"/></svg>
+    </div>
+    <div class="footer-content">
+      <p class="footer-text">Crafted with <span class="heart">♥</span> &amp; lots of <span class="coffee">☕</span> by <strong>Saurabh</strong></p>
+      <p class="footer-copy">© 2024 Saurabh. All rights reserved.</p>
+      <div class="footer-doodle-row" aria-hidden="true">
+        <span>✦</span><span>○</span><span>✦</span><span>○</span><span>✦</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
